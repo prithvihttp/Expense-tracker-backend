@@ -1,0 +1,34 @@
+# Maven / Java
+/target/
+*.class
+
+# Maven wrapper (if you don't commit the jar)
+//.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ / Eclipse / VSCode
+/.idea/
+/*.iml
+/.classpath
+/.project
+/.settings/
+/.vscode/
+
+# Logs
+*.log
+logs/
+
+# Generated sources
+/generated-sources/
+/out/
+
+# Application local overrides and secrets
+.env
+application-local.yml
+application-*.local.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Others
+dependency-reduced-pom.xml

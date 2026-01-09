@@ -1,0 +1,35 @@
+-- Database schema for Expense Tracker
+
+CREATE TABLE users (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'USER',
+  created_at DATETIME,
+  updated_at DATETIME
+);
+
+CREATE TABLE expenses (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  description VARCHAR(255) NOT NULL,
+  category ENUM('PERSONAL','SURVIVAL_LIVELIHOOD','INVESTMENT') NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  date DATE NOT NULL,
+  created_at DATETIME,
+  updated_at DATETIME,
+  CONSTRAINT fk_exp_user FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE incomes (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  description VARCHAR(255) NOT NULL,
+  source ENUM('SALARY','FROM_INVESTMENT','FROM_TRADING') NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  date DATE NOT NULL,
+  created_at DATETIME,
+  updated_at DATETIME,
+  CONSTRAINT fk_inc_user FOREIGN KEY (user_id) REFERENCES users(id)
+);
